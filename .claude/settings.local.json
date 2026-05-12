@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn --version)",
+      "Bash(mvn compile *)",
+      "Bash(mvn spring-boot:run)",
+      "Bash(curl -s http://localhost:8080/)",
+      "Bash(curl -s http://localhost:8080/api/state)",
+      "Bash(python3 -m json.tool)",
+      "Bash(curl *)",
+      "Bash(pkill -f \"spring-boot:run\")",
+      "Bash(pkill -f \"ChessApplication\")",
+      "Bash(mvn spring-boot:run -q)",
+      "Bash(pkill -f \"spring-boot\")",
+      "Bash(netstat -ano)",
+      "Bash(taskkill //F //PID 20488)",
+      "Bash(taskkill *)"
+    ]
+  }
+}

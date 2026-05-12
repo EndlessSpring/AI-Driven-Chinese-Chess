@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国象棋</title>
+    <link rel="stylesheet" th:href="@{/css/game.css}">
+</head>
+<body>
+
+<div class="game-container">
+    <h1>中 国 象 棋</h1>
+
+    <!-- 模式 + 难度 -->
+    <div class="controls-row">
+        <div class="mode-selector">
+            <button class="mode-btn mode-btn-active" id="btnPVP" onclick="switchMode('PVP')">双人对战</button>
+            <button class="mode-btn" id="btnPVE" onclick="switchMode('PVE')">人机对战</button>
+        </div>
+        <div class="difficulty-selector" id="difficultySelector">
+            <span class="difficulty-label">难度</span>
+            <button class="diff-btn" id="btnEasy" onclick="switchDifficulty('EASY')">简单</button>
+            <button class="diff-btn diff-btn-active" id="btnMedium" onclick="switchDifficulty('MEDIUM')">中等</button>
+            <button class="diff-btn" id="btnHard" onclick="switchDifficulty('HARD')">困难</button>
+        </div>
+    </div>
+
+    <!-- 计时器 -->
+    <div class="timer-bar" id="timerBar">
+        <div class="timer-item timer-red" id="timerRed">
+            <span class="timer-label">红方</span>
+            <span class="timer-value" id="timerRedValue">15:00</span>
+        </div>
+        <div class="timer-vs">VS</div>
+        <div class="timer-item timer-black" id="timerBlack">
+            <span class="timer-label">黑方</span>
+            <span class="timer-value" id="timerBlackValue">15:00</span>
+        </div>
+    </div>
+
+    <!-- 状态栏 -->
+    <div class="status-bar">
+        <div class="turn-indicator" id="turnIndicator">
+            <span class="turn-dot turn-dot-red" id="turnDot"></span>
+            <span class="turn-text" id="turnText">红方走棋</span>
+        </div>
+        <div class="action-buttons" id="actionButtons">
+            <button class="btn-hint" id="btnHint" onclick="requestHint()">提示</button>
+            <button class="btn-undo" id="btnUndo" onclick="undoMove()">悔棋</button>
+            <button class="btn-newgame" id="btnReset">新游戏</button>
+        </div>
+            </div>
+
+    <!-- 消息 -->
+    <div class="game-message" id="gameMessage"></div>
+
+    <!-- 棋盘 -->
+    <div class="board-wrapper">
+        <div class="board" id="board">
+            <div class="river">
+                <span class="river-text river-red">楚 河</span>
+                <span class="river-text river-black">漢 界</span>
+            </div>
+            <div class="palace-diagonal palace-black"></div>
+            <div class="palace-diagonal palace-red"></div>
+        </div>
+
+            </div>
+
+    <!-- AI 提示浮动面板 -->
+    <div class="hint-panel" id="hintPanel" style="display:none;">
+        <div class="hint-title">AI 推荐走法（点击选择）</div>
+        <div class="hint-options" id="hintOptions"></div>
+        <div class="hint-close" onclick="closeHintPanel()">关闭</div>
+    </div>
+</div>
+
+<script th:src="@{/js/game.js}"></script>
+</body>
+</html>
